@@ -1,0 +1,217 @@
+@import url('https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600&family=Playfair+Display:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+	:root {
+		/* Kyrgyz ethnic color palette */
+		--background: 35 30% 97%;
+		--foreground: 20 25% 15%;
+
+		--card: 35 25% 95%;
+		--card-foreground: 20 25% 15%;
+
+		--popover: 35 30% 97%;
+		--popover-foreground: 20 25% 15%;
+
+		/* Deep burgundy - traditional Kyrgyz red */
+		--primary: 350 65% 35%;
+		--primary-foreground: 35 30% 97%;
+
+		/* Warm cream/beige */
+		--secondary: 35 35% 90%;
+		--secondary-foreground: 20 25% 20%;
+
+		/* Muted warm tones */
+		--muted: 35 20% 92%;
+		--muted-foreground: 20 15% 45%;
+
+		/* Gold accent */
+		--accent: 38 70% 50%;
+		--accent-foreground: 20 25% 10%;
+
+		--destructive: 0 84% 60%;
+		--destructive-foreground: 35 30% 97%;
+
+		--border: 30 20% 85%;
+		--input: 30 20% 85%;
+		--ring: 350 65% 35%;
+
+		--radius: 0.5rem;
+
+		/* Custom design tokens */
+		--ornament: 350 60% 40%;
+		--gold: 38 70% 50%;
+		--cream: 35 35% 95%;
+		--earth: 20 30% 25%;
+		--felt: 35 20% 88%;
+
+		/* Gradients */
+		--gradient-hero: linear-gradient(
+			135deg,
+			hsl(350 65% 25% / 0.9) 0%,
+			hsl(20 30% 20% / 0.85) 100%
+		);
+		--gradient-card: linear-gradient(
+			180deg,
+			hsl(35 30% 97%) 0%,
+			hsl(35 25% 93%) 100%
+		);
+		--gradient-gold: linear-gradient(
+			135deg,
+			hsl(38 70% 55%) 0%,
+			hsl(35 65% 45%) 100%
+		);
+
+		/* Shadows */
+		--shadow-soft: 0 4px 20px -4px hsl(20 25% 15% / 0.1);
+		--shadow-card: 0 8px 30px -8px hsl(20 25% 15% / 0.12);
+		--shadow-elevated: 0 20px 50px -15px hsl(20 25% 15% / 0.15);
+
+		/* Typography */
+		--font-heading: 'Playfair Display', serif;
+		--font-body: 'Lora', serif;
+
+		--sidebar-background: 35 25% 95%;
+		--sidebar-foreground: 20 25% 15%;
+		--sidebar-primary: 350 65% 35%;
+		--sidebar-primary-foreground: 35 30% 97%;
+		--sidebar-accent: 35 35% 90%;
+		--sidebar-accent-foreground: 20 25% 20%;
+		--sidebar-border: 30 20% 85%;
+		--sidebar-ring: 350 65% 35%;
+	}
+
+	.dark {
+		--background: 20 25% 10%;
+		--foreground: 35 25% 95%;
+
+		--card: 20 20% 14%;
+		--card-foreground: 35 25% 95%;
+
+		--popover: 20 25% 10%;
+		--popover-foreground: 35 25% 95%;
+
+		--primary: 350 55% 50%;
+		--primary-foreground: 35 30% 97%;
+
+		--secondary: 20 20% 18%;
+		--secondary-foreground: 35 25% 95%;
+
+		--muted: 20 15% 20%;
+		--muted-foreground: 35 15% 65%;
+
+		--accent: 38 65% 55%;
+		--accent-foreground: 20 25% 10%;
+
+		--destructive: 0 62% 45%;
+		--destructive-foreground: 35 30% 97%;
+
+		--border: 20 15% 25%;
+		--input: 20 15% 25%;
+		--ring: 350 55% 50%;
+
+		--ornament: 350 50% 55%;
+		--gold: 38 65% 55%;
+		--cream: 35 20% 20%;
+		--earth: 35 25% 85%;
+		--felt: 20 15% 18%;
+	}
+}
+
+@layer base {
+	* {
+		@apply border-border;
+	}
+
+	html {
+		scroll-behavior: smooth;
+	}
+
+	body {
+		@apply bg-background text-foreground font-body antialiased;
+		font-feature-settings: 'kern' 1, 'liga' 1;
+	}
+
+	h1,
+	h2,
+	h3,
+	h4,
+	h5,
+	h6 {
+		@apply font-heading;
+	}
+}
+
+@layer components {
+	/* Kyrgyz ornament pattern overlay */
+	.ornament-pattern {
+		background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 0L35 10L30 20L25 10Z M0 30L10 25L20 30L10 35Z M60 30L50 35L40 30L50 25Z M30 60L25 50L30 40L35 50Z M10 10L15 15L10 20L5 15Z M50 10L55 15L50 20L45 15Z M10 50L15 45L10 40L5 45Z M50 50L55 45L50 40L45 45Z' fill='%238B2635' fill-opacity='0.05'/%3E%3C/svg%3E");
+	}
+
+	/* Felt texture overlay */
+	.felt-texture {
+		background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.03'/%3E%3C/svg%3E");
+	}
+
+	/* Gold accent line */
+	.gold-accent {
+		@apply relative;
+	}
+
+	.gold-accent::after {
+		content: '';
+		@apply absolute bottom-0 left-0 w-16 h-0.5 bg-accent;
+	}
+}
+
+@layer utilities {
+	.text-balance {
+		text-wrap: balance;
+	}
+
+	.animate-fade-in {
+		animation: fadeIn 0.6s ease-out forwards;
+	}
+
+	.animate-slide-up {
+		animation: slideUp 0.6s ease-out forwards;
+	}
+
+	.animate-scale-in {
+		animation: scaleIn 0.4s ease-out forwards;
+	}
+
+	@keyframes fadeIn {
+		from {
+			opacity: 0;
+		}
+		to {
+			opacity: 1;
+		}
+	}
+
+	@keyframes slideUp {
+		from {
+			opacity: 0;
+			transform: translateY(20px);
+		}
+		to {
+			opacity: 1;
+			transform: translateY(0);
+		}
+	}
+
+	@keyframes scaleIn {
+		from {
+			opacity: 0;
+			transform: scale(0.95);
+		}
+		to {
+			opacity: 1;
+			transform: scale(1);
+		}
+	}
+}
