@@ -7,7 +7,7 @@ const Footer = () => {
 				<div className='grid grid-cols-1 md:grid-cols-3 gap-8'>
 					{/* Brand */}
 					<div>
-						<h3 className='font-heading text-2xl font-bold mb-4'>БАЙЫРЫК</h3>
+						<h3 className='font-heading text-2xl font-bold mb-4'>BAIYRKY</h3>
 						<p className='font-body text-sm opacity-90 leading-relaxed'>
 							Аутентичная кыргызская национальная одежда ручной работы.
 							Сохраняем традиции, создаём красоту.
@@ -62,7 +62,7 @@ const Footer = () => {
 
 				<div className='border-t border-primary-foreground/20 mt-8 pt-8 text-center'>
 					<p className='font-body text-sm opacity-75'>
-						© 2024 Байырык. Все права защищены.
+						© 2026 BAIYRKY. Все права защищены.
 					</p>
 				</div>
 			</div>
